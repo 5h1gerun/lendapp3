@@ -1,0 +1,6 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<h1>カテゴリの登録・編集</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">保存する</button></form>
+<p><a href="{% url 'equipment:category_list' %}">キャンセル</a></p>
+{% endblock %}

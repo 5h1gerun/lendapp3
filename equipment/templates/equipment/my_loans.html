@@ -1,0 +1,16 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<h1>自分の貸出</h1>
+<table>
+    <tr><th>備品名</th><th>貸出日</th><th>返却予定</th><th>返却状況</th><th>操作</th></tr>
+    {% for loan in loans %}
+    <tr>
+        <td><a href="{% url 'equipment:history' loan.equipment_id %}">{{ loan.equipment.name }}</a></td>
+        <td>{{ loan.borrowed_at|date:"Y/m/d" }}</td>
+        <td {% if not loan.returned_at and loan.due_date < today %}class="overdue"{% endif %}>{{ loan.due_date|date:"Y/m/d" }}{% if not loan.returned_at and loan.due_date < today %}（期限切れ）{% endif %}</td>
+        <td>{% if loan.returned_at %}返却済み（{{ loan.returned_at|date:"Y/m/d H:i" }}）{% else %}貸出中{% endif %}</td>
+        <td>{% if not loan.returned_at %}<form method="post" action="{% url 'equipment:return' loan.equipment_id %}">{% csrf_token %}<input type="hidden" name="source" value="my"><button type="submit">返却</button></form>{% else %}-{% endif %}</td>
+    </tr>
+    {% empty %}<tr><td colspan="5">まだ貸出がありません。</td></tr>{% endfor %}
+</table>
+{% endblock %}
